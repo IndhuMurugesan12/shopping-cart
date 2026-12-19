@@ -13,7 +13,7 @@ public class ShoppingCartApplication {
 
         server.createContext("/", exchange -> {
 
-            String response = "Welcome to Shopping Cart Application!";
+            String response = "Welcome to Shopping Cart Application - CI/CD Updated Successfully!";
 
             exchange.sendResponseHeaders(200, response.length());
 
