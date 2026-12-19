@@ -42,6 +42,23 @@ Developer → GitHub → GitHub Webhook → Jenkins → Maven Build → SonarQub
 
 Successfully implemented an automated CI/CD pipeline using Jenkins, Maven, SonarQube, Docker, and GitHub Webhooks.
 
+## Screenshots
+
+### Jenkins Build Start
+![Jenkins Build Start](jenkins-build-start.png)
+
+### Jenkins Build Success
+![Jenkins Build Success](jenkins-build-success.png)
+
+### SonarQube Analysis
+![SonarQube Analysis](sonarqube-analysis.png)
+
+### Docker Containers
+![Docker Containers](docker-containers.png)
+
+### Running Application
+![Shopping Cart Application](shopping-cart-application.png)
+
 The application is automatically built and deployed whenever code changes are pushed to GitHub.
 
 ## Application Access
