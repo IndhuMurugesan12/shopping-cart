@@ -1,80 +1,131 @@
-
 package com.example.shoppingcart;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.Headers;
-
-import java.io.ByteArrayOutputStream;
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
+import java.io.*;
+import java.net.*;
 import java.nio.charset.StandardCharsets;
-
-import static org.mockito.Mockito.*;
+import java.nio.file.Paths;
 
 class ShoppingCartApplicationTest {
 
-    @Test
-    void applicationClassShouldExist() {
-        assertNotNull(ShoppingCartApplication.class);
+    private static Process serverProcess;
+
+    @BeforeAll
+    static void startServer() throws Exception {
+        String java = Paths.get(
+            System.getProperty("java.home"),
+            "bin",
+            "java"
+        ).toString();
+
+        String mainPath = ShoppingCartApplication.class
+            .getProtectionDomain()
+            .getCodeSource()
+            .getLocation()
+            .toURI().getPath();
+
+        String testPath = ShoppingCartApplicationTest.class
+            .getProtectionDomain()
+            .getCodeSource()
+            .getLocation()
+            .toURI().getPath();
+
+        String classPath = testPath + File.pathSeparator + mainPath;
+
+        serverProcess = new ProcessBuilder(
+            java,
+            "-cp",
+            classPath,
+            "com.example.shoppingcart.ShoppingCartApplicationTest$ServerLauncher"
+        ).redirectErrorStream(true)
+         .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+         .start();
+
+        boolean ready = false;
+
+        for (int i = 0; i < 30; i++) {
+            try {
+                HttpURLConnection connection =
+                    (HttpURLConnection) new URL(
+                        "http://localhost:8070/api/health"
+                    ).openConnection();
+
+                connection.setConnectTimeout(500);
+                connection.setReadTimeout(500);
+
+                if (connection.getResponseCode() == 200) {
+                    ready = true;
+                    connection.disconnect();
+                    break;
+                }
+
+                connection.disconnect();
+            } catch (Exception e) {
+                Thread.sleep(500);
+            }
+        }
+
+        assertTrue(ready, "Application server did not start");
+    }
+
+    @AfterAll
+    static void stopServer() {
+        if (serverProcess != null) {
+            serverProcess.destroyForcibly();
+        }
+    }
+
+    private String getResponse(String path) throws Exception {
+        HttpURLConnection connection =
+            (HttpURLConnection) new URL(
+                "http://localhost:8070" + path
+            ).openConnection();
+
+        connection.setConnectTimeout(3000);
+        connection.setReadTimeout(3000);
+
+        assertEquals(200, connection.getResponseCode());
+
+        try (InputStream input = connection.getInputStream()) {
+            return new String(
+                input.readAllBytes(),
+                StandardCharsets.UTF_8
+            );
+        } finally {
+            connection.disconnect();
+        }
     }
 
     @Test
-    void applicationShouldHaveMainMethod() throws Exception {
-        assertNotNull(
-            ShoppingCartApplication.class.getMethod("main", String[].class)
-        );
+    void homepageShouldWork() throws Exception {
+        String response = getResponse("/");
+        assertTrue(response.contains("Shopping Cart"));
     }
 
     @Test
-    void mainMethodShouldBeStatic() throws Exception {
-        Method method = ShoppingCartApplication.class
-                .getMethod("main", String[].class);
-
-        assertTrue(Modifier.isStatic(method.getModifiers()));
+    void healthApiShouldWork() throws Exception {
+        String response = getResponse("/api/health");
+        assertTrue(response.contains("\"status\":\"UP\""));
     }
 
     @Test
-    void sendMethodShouldReturnResponse() throws Exception {
-        HttpExchange exchange = mock(HttpExchange.class);
+    void productsApiShouldWork() throws Exception {
+        String response = getResponse("/api/products");
+        assertTrue(response.contains("Laptop"));
+    }
 
-        ByteArrayOutputStream output = new ByteArrayOutputStream();
-        Headers headers = new Headers();
+    @Test
+    void cartApiShouldWork() throws Exception {
+        String response = getResponse("/api/cart");
+        assertFalse(response.isEmpty());
+    }
 
-        when(exchange.getResponseBody()).thenReturn(output);
-        when(exchange.getResponseHeaders()).thenReturn(headers);
-
-        Method method = ShoppingCartApplication.class.getDeclaredMethod(
-            "send",
-            HttpExchange.class,
-            int.class,
-            String.class,
-            String.class
-        );
-
-        method.setAccessible(true);
-
-        method.invoke(
-            null,
-            exchange,
-            200,
-            "text/plain; charset=UTF-8",
-            "Test Successful"
-        );
-
-        verify(exchange).sendResponseHeaders(200, 15);
-
-        assertEquals(
-            "Test Successful",
-            output.toString(StandardCharsets.UTF_8)
-        );
-
-        assertEquals(
-            "text/plain; charset=UTF-8",
-            headers.getFirst("Content-Type")
-        );
+    public static class ServerLauncher {
+        public static void main(String[] args) throws Exception {
+            ShoppingCartApplication.main(args);
+        }
     }
 }
 
