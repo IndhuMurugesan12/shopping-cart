@@ -64,3 +64,28 @@ The application is automatically built and deployed whenever code changes are pu
 ## Application Access
 
 Application URL: http://3.27.232.75:8070
+
+
+## Screenshots
+
+### 1. Jenkins Build Started
+![Jenkins Build Started](shopping-cart-1.png)
+
+### 2. Jenkins Build Successful
+![Jenkins Build Successful](shopping-cart-2.png)
+
+### 3. SonarQube Analysis
+![SonarQube Analysis](shopping-cart-3.png)
+
+### 4. Docker Container Deployment
+![Docker Deployment](shopping-cart-4.png)
+
+### 5. Shopping Cart Application
+![Shopping Cart Application](shopping-cart-application.png)
+
+### 6. Products API
+![Products API](products-api.png)
+
+### 7. Cart API
+![Cart API](cart-api.png)
+
