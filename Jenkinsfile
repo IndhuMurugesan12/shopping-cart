@@ -17,7 +17,7 @@ pipeline {
 
         stage('Maven Build') {
             steps {
-                sh 'mvn clean package'
+                sh 'mvn clean verify'
             }
         }
 
@@ -26,7 +26,8 @@ pipeline {
                 withSonarQubeEnv('SonarQube') {
                     sh '''
                     mvn org.sonarsource.scanner.maven:sonar-maven-plugin:3.11.0.3922:sonar \
-                    -Dsonar.projectKey=shopping-cart
+                    -Dsonar.projectKey=shopping-cart \
+                    -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
                     '''
                 }
             }
