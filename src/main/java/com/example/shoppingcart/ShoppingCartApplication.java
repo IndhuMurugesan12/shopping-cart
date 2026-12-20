@@ -64,11 +64,15 @@ public class ShoppingCartApplication {
             send(exchange, 200, "application/json; charset=UTF-8",
                 "{\"status\":\"UP\",\"application\":\"Shopping Cart\"}"));
 
-        server.createContext("/api/products", exchange ->
-            send(exchange, 200, "application/json; charset=UTF-8",
-                "[{\"id\":1,\"name\":\"Laptop\",\"price\":45000},"
-                + "{\"id\":2,\"name\":\"Mobile\",\"price\":15000}]"));
-
+       server.createContext("/api/products", exchange ->
+    send(exchange, 200, "application/json; charset=UTF-8",
+        "["
+        + "{\"id\":1,\"name\":\"Laptop\",\"price\":45000},"
+        + "{\"id\":2,\"name\":\"Mobile\",\"price\":15000},"
+        + "{\"id\":3,\"name\":\"Headphones\",\"price\":2000},"
+        + "{\"id\":4,\"name\":\"Keyboard\",\"price\":1500},"
+        + "{\"id\":5,\"name\":\"Smartwatch\",\"price\":3000}"
+        + "]"));
         server.createContext("/api/cart", exchange ->
             send(exchange, 200, "application/json; charset=UTF-8",
                 "{\"cartId\":101,\"items\":2,\"status\":\"Active\"}"));
