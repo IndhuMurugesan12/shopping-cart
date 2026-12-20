@@ -65,33 +65,21 @@ The application is automatically built and deployed whenever code changes are pu
 
 Application URL: http://3.27.232.75:8070
 
-
-
 ## Screenshots
 
-### 1. Jenkins Build Started
-![Jenkins Build Started](<shopping-cart-application.png 1.png>)
+### 1. Shopping Cart Homepage
+![Shopping Cart Homepage](shopping-cart-homepage.png)
 
-### 2. Jenkins Build Successful
-![Jenkins Build Successful](<shopping-cart-application.png 2.png>)
+### 2. Shopping Cart API Explorer
+![Shopping Cart Explorer](shopping-cart-explorer.png)
 
-### 3. SonarQube Analysis
-![SonarQube Analysis](<shopping-cart-application.png 3.png>)
+### 3. Health API Response
+![Health API](shopping-cart-health-api.png)
 
-### 4. Docker Container Deployment
-![Docker Deployment](<shopping-cart-application.png 4.png>)
+### 4. Products API Response
+![Products API](shopping-cart-products-api.png)
 
-### 5. Shopping Cart Application
-[Shopping Cart 1](<shopping-cart-application.png 1.png>)
+### 5. Cart API Response
+![Cart API](shopping-cart-cart-api.png)
 
-![Shopping Cart 2](<shopping-cart-application.png 2.png>)
-
-![Shopping Cart 3](<shopping-cart-application.png 3.png>)
-
-![Shopping Cart 4](<shopping-cart-application.png 4.png>)
-
-![Shopping Cart 5](<shopping-cart-application.png 5.png>)
-
-
-![Cart API](cart-api.png)
 
