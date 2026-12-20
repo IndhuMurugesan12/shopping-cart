@@ -50,6 +50,9 @@
                         <goals>
                             <goal>prepare-agent</goal>
                         </goals>
+                        <configuration>
+                            <append>true</append>
+                        </configuration>
                     </execution>
 
                     <execution>
@@ -65,6 +68,12 @@
     </build>
 
 </project>
+
+
+
+   
+   
+                        
 
                            
 
