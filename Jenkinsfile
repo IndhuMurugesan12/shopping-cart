@@ -1,3 +1,6 @@
+
+            
+               
 pipeline {
     agent any
 
@@ -17,7 +20,11 @@ pipeline {
 
         stage('Maven Build') {
             steps {
-                sh 'mvn clean verify'
+                sh '''
+                docker stop shopping-cart-container || true
+                trap 'docker start shopping-cart-container || true' EXIT
+                mvn clean verify
+                '''
             }
         }
 
