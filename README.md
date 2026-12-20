@@ -65,21 +65,12 @@ The application is automatically built and deployed whenever code changes are pu
 
 Application URL: http://3.27.232.75:8070
 
-## Screenshots
+## Application Screenshots
 
-### 1. Shopping Cart Homepage
-![Shopping Cart Homepage](shopping-cart-homepage.png)
+### Home Page
+![Shopping Cart Home Page](screenshots/shopping-cart-homepage.png)
 
-### 2. Shopping Cart API Explorer
-![Shopping Cart Explorer](shopping-cart-explorer.png)
-
-### 3. Health API Response
-![Health API](shopping-cart-health-api.png)
-
-### 4. Products API Response
-![Products API](shopping-cart-products-api.png)
-
-### 5. Cart API Response
-![Cart API](shopping-cart-cart-api.png)
+### Products Page
+![Shopping Cart Products](screenshots/shopping-cart-products.png)
 
 
