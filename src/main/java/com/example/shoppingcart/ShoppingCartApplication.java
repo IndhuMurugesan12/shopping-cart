@@ -79,8 +79,8 @@ public class ShoppingCartApplication {
     }
 
     private static void send(HttpExchange exchange, int status,
-                             String contentType, String response)
-                             throws Exception {
+                         String contentType, String response)
+                         throws java.io.IOException {
 
         byte[] bytes = response.getBytes(StandardCharsets.UTF_8);
 
