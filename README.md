@@ -67,10 +67,8 @@ Application URL: http://3.27.232.75:8070
 
 ## Application Screenshots
 
-### Home Page
-![Shopping Cart Home Page](screenshots/shopping-cart-homepage.png)
+### 1. Shopping Cart Homepage
+![Shopping Cart Homepage](shopping-cart-homepage.png)
 
-### Products Page
-![Shopping Cart Products](screenshots/shopping-cart-products.png)
-
-
+### 2. Shopping Cart Products
+![Shopping Cart Products](shopping-cart-products.png)
