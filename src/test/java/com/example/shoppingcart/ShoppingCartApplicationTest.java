@@ -1,3 +1,4 @@
+
 package com.example.shoppingcart;
 
 import org.junit.jupiter.api.*;
@@ -7,6 +8,8 @@ import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Paths;
+import java.lang.management.ManagementFactory;
+import java.util.List;
 
 class ShoppingCartApplicationTest {
 
@@ -14,6 +17,7 @@ class ShoppingCartApplicationTest {
 
     @BeforeAll
     static void startServer() throws Exception {
+
         String java = Paths.get(
             System.getProperty("java.home"),
             "bin",
@@ -34,14 +38,27 @@ class ShoppingCartApplicationTest {
 
         String classPath = testPath + File.pathSeparator + mainPath;
 
+        List<String> arguments =
+            ManagementFactory.getRuntimeMXBean().getInputArguments();
+
+        String jacocoAgent = arguments.stream()
+            .filter(arg -> arg.startsWith("-javaagent:")
+                && arg.contains("org.jacoco.agent"))
+            .findFirst()
+            .orElseThrow(() ->
+                new IllegalStateException("JaCoCo agent not found")
+            );
+
         serverProcess = new ProcessBuilder(
             java,
+            jacocoAgent,
             "-cp",
             classPath,
             "com.example.shoppingcart.ShoppingCartApplicationTest$ServerLauncher"
-        ).redirectErrorStream(true)
-         .redirectOutput(ProcessBuilder.Redirect.DISCARD)
-         .start();
+        )
+        .redirectErrorStream(true)
+        .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+        .start();
 
         boolean ready = false;
 
@@ -62,6 +79,7 @@ class ShoppingCartApplicationTest {
                 }
 
                 connection.disconnect();
+
             } catch (Exception e) {
                 Thread.sleep(500);
             }
@@ -71,13 +89,21 @@ class ShoppingCartApplicationTest {
     }
 
     @AfterAll
-    static void stopServer() {
+    static void stopServer() throws Exception {
+
         if (serverProcess != null) {
-            serverProcess.destroyForcibly();
+            serverProcess.destroy();
+
+            if (!serverProcess.waitFor(10,
+                    java.util.concurrent.TimeUnit.SECONDS)) {
+                serverProcess.destroyForcibly();
+                serverProcess.waitFor();
+            }
         }
     }
 
     private String getResponse(String path) throws Exception {
+
         HttpURLConnection connection =
             (HttpURLConnection) new URL(
                 "http://localhost:8070" + path
@@ -129,6 +155,16 @@ class ShoppingCartApplicationTest {
     }
 }
 
+        
+
+                    
+       
+           
+           
+
+    
+    
+    
     
 
     
