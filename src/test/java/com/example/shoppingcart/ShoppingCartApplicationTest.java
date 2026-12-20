@@ -1,7 +1,17 @@
+
+    
 package com.example.shoppingcart;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+
+import com.sun.net.httpserver.HttpExchange;
+import java.io.ByteArrayOutputStream;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.nio.charset.StandardCharsets;
+
+import static org.mockito.Mockito.*;
 
 class ShoppingCartApplicationTest {
 
@@ -19,12 +29,42 @@ class ShoppingCartApplicationTest {
 
     @Test
     void mainMethodShouldBeStatic() throws Exception {
-        assertTrue(
-            java.lang.reflect.Modifier.isStatic(
-                ShoppingCartApplication.class
-                    .getMethod("main", String[].class)
-                    .getModifiers()
-            )
+        Method method = ShoppingCartApplication.class
+                .getMethod("main", String[].class);
+
+        assertTrue(Modifier.isStatic(method.getModifiers()));
+    }
+
+    @Test
+    void sendMethodShouldReturnResponse() throws Exception {
+        HttpExchange exchange = mock(HttpExchange.class);
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+
+        when(exchange.getResponseBody()).thenReturn(output);
+
+        Method method = ShoppingCartApplication.class.getDeclaredMethod(
+            "send",
+            HttpExchange.class,
+            int.class,
+            String.class,
+            String.class
+        );
+
+        method.setAccessible(true);
+
+        method.invoke(
+            null,
+            exchange,
+            200,
+            "text/plain; charset=UTF-8",
+            "Test Successful"
+        );
+
+        verify(exchange).sendResponseHeaders(200, 15);
+
+        assertEquals(
+            "Test Successful",
+            output.toString(StandardCharsets.UTF_8)
         );
     }
 }
