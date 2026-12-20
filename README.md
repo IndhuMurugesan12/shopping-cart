@@ -82,11 +82,16 @@ Application URL: http://3.27.232.75:8070
 ![Docker Deployment](<shopping-cart-application.png 4.png>)
 
 ### 5. Shopping Cart Application
-![Shopping Cart Application](<shopping-cart-application.png 5.png>)
+[Shopping Cart 1](<shopping-cart-application.png 1.png>)
 
-### 6. Products API
-![Products API](products-api.png)
+![Shopping Cart 2](<shopping-cart-application.png 2.png>)
 
-### 7. Cart API
+![Shopping Cart 3](<shopping-cart-application.png 3.png>)
+
+![Shopping Cart 4](<shopping-cart-application.png 4.png>)
+
+![Shopping Cart 5](<shopping-cart-application.png 5.png>)
+
+
 ![Cart API](cart-api.png)
 
